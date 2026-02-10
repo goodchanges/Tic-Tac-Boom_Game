@@ -1,0 +1,206 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #f0f0f0;
+    --accent-x: #ff4d4d;
+    --accent-o: #4d94ff;
+    --neon-cyan: #00f3ff;
+    --cell-bg: #333;
+    --cell-hover: #444;
+    --purple-badge: #8b5cf6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Calibri', 'Segoe UI', sans-serif; 
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    padding-bottom: 120px; 
+    position: relative; 
+}
+
+/* --- GRID BACKGROUND --- */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%; 
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 40px 40px; 
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+    pointer-events: none; z-index: -1; 
+}
+
+/* --- TOP LOADING LINE --- */
+.loader-container {
+    width: 50%; max-width: 600px; height: 2px; 
+    background: transparent; display: flex; justify-content: center; align-items: center;
+    overflow: visible; margin-top: 15vh; margin-bottom: 80px; flex-shrink: 0; 
+}
+.neon-line {
+    width: 0%; height: 100%; background-color: #fff; border-radius: 2px; position: relative; 
+    box-shadow: 0 0 5px var(--neon-cyan), 0 0 10px var(--neon-cyan);   
+    transition: width 0.1s linear;
+}
+.neon-line::after, .neon-line::before {
+    content: ''; position: absolute; left: 0; width: 100%; filter: blur(8px); z-index: -1; pointer-events: none;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+.neon-line::after { top: 50%; height: 70px; background: linear-gradient(to bottom, rgba(0, 243, 255, 0.8) 0%, rgba(0, 243, 255, 0.15) 30%, transparent 100%); }
+.neon-line::before { bottom: 50%; height: 70px; background: linear-gradient(to top, rgba(0, 243, 255, 0.8) 0%, rgba(0, 243, 255, 0.15) 30%, transparent 100%); }
+
+/* --- TITLE SECTION --- */
+.title-container { text-align: center; margin-bottom: 60vh; }
+.welcome-text {
+    font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 5px; letter-spacing: 2px; text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+.game-title {
+    font-size: 5rem; margin: 0; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; line-height: 1.1;
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    background-size: 400%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    animation: gradient-anim 10s linear infinite;
+}
+@keyframes gradient-anim { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* --- GAME CONTAINER --- */
+#game-container {
+    display: flex; flex-direction: column; align-items: center; width: 100%;
+    opacity: 0; transition: opacity 1s ease-in; position: relative; z-index: 1; 
+}
+.hidden { opacity: 0; pointer-events: none; }
+.visible { opacity: 1 !important; pointer-events: auto !important; }
+
+/* --- SCROLLING RULES STYLES --- */
+.scroll-rules-container {
+    display: flex; flex-direction: column; align-items: center; width: 100%;
+    margin-bottom: 400px; scroll-margin-top: 100px;
+}
+.rules-badge {
+    background-color: var(--purple-badge); color: white; font-size: 1.5rem; font-weight: 800;
+    padding: 8px 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+}
+.scroll-row { width: 100%; overflow: visible; white-space: nowrap; margin: 10px 0; will-change: transform; }
+.scroll-text {
+    font-size: 4rem; font-weight: 900; color: rgba(255, 255, 255, 0.85); text-transform: uppercase; display: inline-block;
+}
+
+/* --- STICKY REVEAL TRACK --- */
+.reveal-track {
+    height: 300vh; /* Long scroll duration */
+    width: 100%;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.sticky-wrapper {
+    position: sticky;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* UPDATED: BADGE SPACING */
+.game-badge {
+    background-color: var(--neon-cyan); 
+    color: #050505; 
+    font-size: 1.8rem;
+    font-weight: 900;
+    
+    /* Bigger Padding ("gap in the box") */
+    padding: 15px 40px; 
+    
+    border-radius: 12px;
+    
+    /* More Space Below ("gap between badge and text") */
+    margin-bottom: 60px; 
+    
+    text-transform: uppercase;
+    box-shadow: 0 0 15px var(--neon-cyan);
+    letter-spacing: 1px;
+}
+
+.reveal-text-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; 
+    max-width: 900px;
+    text-align: center;
+}
+
+.reveal-word {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #333; 
+    transition: color 0.1s linear; 
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.reveal-word.active {
+    color: #fff; 
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* --- GAME WRAPPER --- */
+.game-wrapper {
+    display: flex; flex-direction: column; align-items: center; scroll-margin-top: 100px; 
+    margin-top: 50px;
+}
+
+/* --- GAME BOARD --- */
+.game-info { display: flex; justify-content: space-between; width: 320px; margin-bottom: 15px; font-size: 1.2rem; font-weight: bold; }
+.status { color: #ffd700; }
+.board {
+    display: grid; grid-template-columns: repeat(5, 60px); grid-template-rows: repeat(5, 60px);
+    gap: 2px; background-color: var(--neon-cyan); padding: 5px; border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.5); border: 2px solid var(--neon-cyan);
+}
+.cell {
+    width: 60px; height: 60px; background-color: #000; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; font-weight: bold; cursor: pointer; transition: all 0.2s; position: relative;
+}
+.cell:hover:not(.revealed) { background-color: #222; }
+.cell.x { color: var(--accent-x); } .cell.o { color: var(--accent-o); } .cell.revealed { background-color: #1a1a1a; cursor: default; }
+.num-1 { color: #4d94ff; font-size: 1rem; position: absolute; bottom: 2px; right: 2px; }
+.num-2 { color: #4dff4d; font-size: 1rem; position: absolute; bottom: 2px; right: 2px; }
+.num-3 { color: #ff4d4d; font-size: 1rem; position: absolute; bottom: 2px; right: 2px; }
+.num-4 { color: #bc4dff; font-size: 1rem; position: absolute; bottom: 2px; right: 2px; }
+.mine { background-color: #ff0000 !important; color: white !important; }
+
+/* --- CONTROLS --- */
+.controls { margin-top: 20px; text-align: center; }
+button.reset-btn {
+    padding: 10px 30px; font-size: 1rem; background-color: #4CAF50; color: white; border: none; border-radius: 4px;
+    cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: background 0.2s;
+}
+button.reset-btn:hover { background-color: #45a049; }
+
+/* --- FOOTER --- */
+.glass-footer {
+    position: fixed; bottom: 30px; width: 90%; max-width: 600px; height: 70px;
+    background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    display: flex; justify-content: space-evenly; align-items: center; z-index: 1000; transition: transform 0.1s ease-out;
+}
+.nav-item {
+    color: #bbb; text-decoration: none; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 10px 15px; border-radius: 8px; transition: color 0.3s, text-shadow 0.3s, transform 0.1s ease-out;
+}
+.nav-item:hover { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); background: rgba(255, 255, 255, 0.05); }

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Boom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+
+    <div class="loader-container">
+        <div class="neon-line"></div>
+    </div>
+
+    <div id="game-container" class="hidden">
+        
+        <div class="title-container">
+            <div class="welcome-text">Welcome to</div>
+            <h1 class="game-title">Tic - Tac - Boom Game</h1>
+        </div>
+        
+        <div class="scroll-rules-container" id="rules-area">
+            <div class="rules-badge">GAME RULES</div>
+            
+            <div class="scroll-row" id="row1">
+                <span class="scroll-text">
+                    GOAL: CONNECT 4 SQUARES • AVOID THE 5 HIDDEN MINES • STRATEGY: USE NUMBERS AS CLUES • GOAL: CONNECT 4 SQUARES • AVOID THE 5 HIDDEN MINES • STRATEGY: USE NUMBERS AS CLUES • GOAL: CONNECT 4 SQUARES • AVOID THE 5 HIDDEN MINES • STRATEGY: USE NUMBERS AS CLUES • 
+                </span>
+            </div>
+
+            <div class="scroll-row" id="row2">
+                <span class="scroll-text">
+                    DON'T GET BOOMED • THINK BEFORE YOU CLICK • RED MINES = INSTANT LOSS • CONNECT 4 TO WIN • DON'T GET BOOMED • THINK BEFORE YOU CLICK • RED MINES = INSTANT LOSS • CONNECT 4 TO WIN • DON'T GET BOOMED • THINK BEFORE YOU CLICK • RED MINES = INSTANT LOSS •
+                </span>
+            </div>
+        </div>
+
+        <div class="reveal-track">
+            <div class="sticky-wrapper">
+                
+                <div class="game-badge">THE GAME</div>
+
+                <div class="reveal-text-container">
+                    <span class="reveal-word">Now</span>
+                    <span class="reveal-word">let's</span>
+                    <span class="reveal-word">play</span>
+                    <span class="reveal-word">the</span>
+                    <span class="reveal-word">game</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-wrapper" id="game-section-anchor">
+            <div class="game-info">
+                <span id="currentPlayerDisplay">Turn: Player X</span>
+                <span id="statusMessage" class="status"></span>
+            </div>
+
+            <div class="board" id="game-area">
+                </div>
+
+            <div class="controls">
+                <button class="reset-btn" onclick="initGame()">New Game</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="glass-footer" id="interactiveFooter">
+        <a href="#home" class="nav-item">Home Page</a>
+        <a href="#rules-area" class="nav-item">Game Rules</a>
+        <a href="#game-section-anchor" class="nav-item">Game Section</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
